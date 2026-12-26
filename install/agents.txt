@@ -79,6 +79,8 @@ Ventoy also works: copy the file onto the stick.
 
 Do this from that system, before restarting, each step after its own yes.
 
+Linux: shrink an unmounted partition with GParted from a live stick, and leave the space unallocated.
+
 Windows:
 - BitLocker on (manage-bde -status)? The person saves the recovery key somewhere off this computer first. Then
   suspend it for the restart: Suspend-BitLocker -MountPoint "C:" -RebootCount 2
@@ -86,14 +88,12 @@ Windows:
 - Make free space. Read the limit first with Get-PartitionSupportedSize -DriveLetter C, then
   Resize-Partition -DriveLetter C -Size <new size in bytes>. Leave the space unallocated: no new volume.
 
-Linux: shrink an unmounted partition with GParted from a live stick, and leave the space unallocated.
-
 ## 6. Tell the person, before they restart
 
 They cannot see this chat during the restart. Ask them to open the page on a phone, or give them this list:
 
 1. Leave the stick in and restart. Press the boot menu key as it starts: usually F12, F9, F10 or Esc.
-   From Windows, this also works: hold Shift while clicking Restart, then "Use a device".
+   If the computer runs Windows, this also works: hold Shift while clicking Restart, then "Use a device".
 2. Choose the USB stick, then "Moonwake live". Blank screen: restart and choose "Moonwake live (safe graphics)".
 3. Try Wi-Fi, sound, screen and touchpad. Nothing is installed yet.
 4. Press "Install Moonwake" in the Welcome window. Choose the time zone (it starts on Chisinau), keyboard, then the disk:

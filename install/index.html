@@ -38,9 +38,11 @@
     <h2>Four steps</h2>
     <ol>
       <li><h3>Write the stick</h3>
-        <p>On Windows, open <a href="https://rufus.ie">Rufus</a>, choose the USB stick and the downloaded file, and press Start. When it asks, pick <b>Write in DD Image mode</b>.</p>
         <p>On Linux, find the stick with <code>lsblk</code>, then write to the whole device. Check the name twice: this erases it.</p>
-        <pre><code>sudo dd if=moonwake-2026.12.26.2-amd64.iso of=/dev/sdX bs=4M status=progress conv=fsync</code></pre></li>
+        <pre><code>sudo dd if=moonwake-2026.12.26.2-amd64.iso of=/dev/sdX bs=4M status=progress conv=fsync</code></pre>
+        <p>On a Mac, find it with <code>diskutil list</code>, run <code>diskutil unmountDisk /dev/diskN</code>, then write.</p>
+        <pre><code>sudo dd if=moonwake-2026.12.26.2-amd64.iso of=/dev/rdiskN bs=4m</code></pre>
+        <p>On Windows, use <a href="https://rufus.ie">Rufus</a> and pick <b>Write in DD Image mode</b> when it asks.</p></li>
       <li><h3>Start from it</h3>
         <p>Restart with the stick plugged in and press the boot menu key as the computer starts. It is usually F12, F9, F10 or Esc. Choose the USB stick, then <b>Moonwake live</b>.</p>
         <p>If the desktop does not appear, restart and choose <b>Moonwake live (safe graphics)</b>.</p></li>
@@ -48,8 +50,8 @@
         <p>Try Wi-Fi, sound, the screen and the touchpad before you install.</p></li>
       <li><h3>Install</h3>
         <p>Press <b>Install Moonwake</b> in the Welcome window. Pick your own city for the time zone, it starts on Chisinau.</p>
-        <p><b>Erase disk</b> deletes everything on that disk, Windows included.</p>
-        <p>To keep Windows, first save your BitLocker recovery key and shrink the Windows disk in Disk Management, leaving at least 40 GB unallocated. Then choose <b>Replace a partition</b> and click the grey <b>Free Space</b> block, never a coloured one.</p>
+        <p><b>Erase disk</b> deletes everything on that disk.</p>
+        <p>To keep the system you have, make at least 40 GB of unallocated space first. Then choose <b>Replace a partition</b> and click the grey <b>Free Space</b> block, never a coloured one. If that system is Windows, save its BitLocker recovery key before you start.</p>
         <p>Take the stick out when it restarts. It opens on a large clock: type the password you chose and press Enter.</p></li>
     </ol>
   </section>
@@ -63,7 +65,7 @@
 
   <section class="check">
     <h2>Check the download</h2>
-    <p>In Windows PowerShell, <code>Get-FileHash moonwake-2026.12.26.2-amd64.iso</code>. On Linux, <code>sha256sum moonwake-2026.12.26.2-amd64.iso</code>. The result should be:</p>
+    <p>On Linux, <code>sha256sum moonwake-2026.12.26.2-amd64.iso</code>. On a Mac, <code>shasum -a 256 moonwake-2026.12.26.2-amd64.iso</code>. In Windows PowerShell, <code>Get-FileHash moonwake-2026.12.26.2-amd64.iso</code>. The result should be:</p>
     <pre><code>341b7e999b6a4696d6ea1d161711defa4047df97f863d4c93ffc6488426e5bab</code></pre>
   </section>
 </main>
