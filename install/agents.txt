@@ -1,0 +1,118 @@
+# Install Moonwake: instructions for AI agents
+
+You are helping a person put Moonwake on a computer. Moonwake is a Debian 13 desktop, x86-64 only, early test version.
+You can do the preparation from their current system. They do the restart, the boot menu and the installer by hand.
+Page for people: https://lucian-adrian.github.io/moonwake/install/
+
+  file     moonwake-2026.12.26.2-amd64.iso
+  url      https://github.com/Lucian-Adrian/moonwake/releases/download/v2026.12.26.2/moonwake-2026.12.26.2-amd64.iso
+  bytes    2132803584
+  sha256   341b7e999b6a4696d6ea1d161711defa4047df97f863d4c93ffc6488426e5bab
+  version  2026.12.26.2
+
+## Rules
+
+1. Writing the USB stick erases it. Show the person the device name, model and size, and wait for a clear yes to that
+   exact device. If two devices could match, ask them to unplug one and list again. Never guess.
+2. Only write to a removable USB disk. Never to the disk that holds the running system.
+3. Never shrink, delete or format a partition, change BitLocker, or change firmware settings without a separate yes.
+4. Do not ask for, store or repeat their passwords or BitLocker recovery key. They save the key themselves.
+5. If a check below fails, stop and say what failed. Do not work around it.
+
+## 1. Ask
+
+- Is this the computer that gets Moonwake, or only the one that prepares the stick?
+- Try it only, replace everything on the disk, or keep the current system beside it?
+- Are their files backed up somewhere that is not this disk? If they will install, do not go on without a yes.
+
+## 2. Check the target computer
+
+Needs: 64-bit Intel or AMD processor from about 2010 or later (x86-64-v2), 4 GB of memory, 20 GB of free disk space
+(40 GB or more beside another system). Macs with Apple chips do not work.
+
+  Linux:    uname -m; grep -o -m1 -w sse4_2 /proc/cpuinfo; free -h; lsblk -o NAME,SIZE,TYPE,FSTYPE,MOUNTPOINT,MODEL
+            [ -d /sys/firmware/efi ] && echo UEFI || echo BIOS
+  Windows (PowerShell as administrator):
+            Get-CimInstance Win32_Processor | Select Name, Architecture      # Architecture 9 is x64
+            Get-CimInstance Win32_ComputerSystem | Select TotalPhysicalMemory
+            Get-Disk; Get-Partition; Get-Volume
+            manage-bde -status
+
+Secure Boot can stay on. NVIDIA's own driver needs an extra key enrolment when Secure Boot is on.
+
+## 3. Download and check
+
+  Linux:    curl -fL -C - -o moonwake-2026.12.26.2-amd64.iso "https://github.com/Lucian-Adrian/moonwake/releases/download/v2026.12.26.2/moonwake-2026.12.26.2-amd64.iso"
+            echo "341b7e999b6a4696d6ea1d161711defa4047df97f863d4c93ffc6488426e5bab  moonwake-2026.12.26.2-amd64.iso" | sha256sum -c
+  macOS:    the same curl, then: shasum -a 256 moonwake-2026.12.26.2-amd64.iso
+  Windows:  curl.exe -fL -C - -o moonwake-2026.12.26.2-amd64.iso "https://github.com/Lucian-Adrian/moonwake/releases/download/v2026.12.26.2/moonwake-2026.12.26.2-amd64.iso"
+            (Get-FileHash moonwake-2026.12.26.2-amd64.iso -Algorithm SHA256).Hash
+
+The hash must match the one above (upper or lower case does not matter). If not, delete the file and download again.
+
+## 4. Write the stick (4 GB or more)
+
+The image is a hybrid: it goes onto the whole device byte for byte, not into a partition.
+
+Linux:
+  lsblk -d -o NAME,TRAN,RM,SIZE,MODEL          # the stick has TRAN usb
+  # Show the line, get the yes, then with sdX replaced:
+  sudo umount /dev/sdX?* 2>/dev/null
+  sudo dd if=moonwake-2026.12.26.2-amd64.iso of=/dev/sdX bs=4M status=progress conv=fsync
+  sudo cmp -n 2132803584 moonwake-2026.12.26.2-amd64.iso /dev/sdX && echo stick-ok
+
+macOS:
+  diskutil list external physical
+  diskutil unmountDisk /dev/diskN
+  sudo dd if=moonwake-2026.12.26.2-amd64.iso of=/dev/rdiskN bs=4m
+  # macOS may say it cannot read the disk. Choose Ignore or Eject, not Initialize.
+
+Windows:
+  Get-Disk | Where-Object BusType -eq USB      # show number, name and size
+  Get Rufus from https://rufus.ie only. Open it with the image chosen: .\rufus.exe -i moonwake-2026.12.26.2-amd64.iso
+  The person checks the device, presses Start, and picks "Write in DD Image mode".
+  Windows may offer to format the stick afterwards. The answer is no.
+
+Ventoy also works: copy the file onto the stick.
+
+## 5. Only when another system stays on the disk
+
+Do this from that system, before restarting, each step after its own yes.
+
+Windows:
+- BitLocker on (manage-bde -status)? The person saves the recovery key somewhere off this computer first. Then
+  suspend it for the restart: Suspend-BitLocker -MountPoint "C:" -RebootCount 2
+- Turn off fast startup, so Windows leaves its disk in a clean state: powercfg /h off   (this also turns off hibernation)
+- Make free space. Read the limit first with Get-PartitionSupportedSize -DriveLetter C, then
+  Resize-Partition -DriveLetter C -Size <new size in bytes>. Leave the space unallocated: no new volume.
+
+Linux: shrink an unmounted partition with GParted from a live stick, and leave the space unallocated.
+
+## 6. Tell the person, before they restart
+
+They cannot see this chat during the restart. Ask them to open the page on a phone, or give them this list:
+
+1. Leave the stick in and restart. Press the boot menu key as it starts: usually F12, F9, F10 or Esc.
+   From Windows, this also works: hold Shift while clicking Restart, then "Use a device".
+2. Choose the USB stick, then "Moonwake live". Blank screen: restart and choose "Moonwake live (safe graphics)".
+3. Try Wi-Fi, sound, screen and touchpad. Nothing is installed yet.
+4. Press "Install Moonwake" in the Welcome window. Choose the time zone (it starts on Chisinau), keyboard, then the disk:
+   - Replace everything: "Erase disk". It deletes all systems and files on the disk shown at the top.
+   - Keep the other system: "Replace a partition", then click the grey "Free Space" block, never a coloured one.
+     Never "Erase disk", and never format the EFI partition.
+5. Choose a name, a password and a browser. Read the summary. If it lists something they want to keep as erased,
+   deleted or formatted, press Cancel.
+6. Press Install. When it says "All done", restart and take the stick out.
+7. The new system opens on a large clock, the lock screen. There is no visible box: type the password, press Enter.
+
+## 7. After the first sign-in
+
+If you run on the new system, check it and report plainly what failed:
+
+  systemctl --failed
+  os-doctor --quick
+  devos-update status
+
+Updates come once a week and are signed. "devos-update apply" installs one now, "devos-update rollback" undoes it.
+Command names still say aetheros or devos. That is the former name of Moonwake, not a fault.
+Extra apps are in the Welcome window under "Optional apps". If BitLocker was suspended, check that it is on again.

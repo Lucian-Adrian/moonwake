@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Install Moonwake</title>
+<meta name="description" content="Download Moonwake, try it from a USB stick, and install it when you like it.">
+<meta name="theme-color" content="#080a10">
+<link rel="icon" href="../icon.svg">
+<link rel="stylesheet" href="../kit.css">
+<link rel="stylesheet" href="../style.css">
+<link rel="stylesheet" href="install.css">
+</head>
+<body class="get">
+<a class="skip" href="#steps">Skip to the steps</a>
+<header class="nav"><a href="../" class="home" aria-label="Moonwake, front page"><i></i></a></header>
+
+<main>
+  <section class="top">
+    <h1>Try Moonwake from a USB stick</h1>
+    <p>It runs from the stick first, so nothing on your computer changes until you choose to install. This is an early test version.</p>
+    <a class="get-it" href="https://github.com/Lucian-Adrian/moonwake/releases/download/v2026.12.26.2/moonwake-2026.12.26.2-amd64.iso">Download</a>
+    <p class="small"><a href="#agent">Use an AI agent instead</a></p>
+    <p class="small">2.1 GB, version 2026.12.26.2, 26 December 2026</p>
+  </section>
+
+  <section class="need">
+    <h2>What you need</h2>
+    <ul>
+      <li>A PC or laptop with an Intel or AMD processor from about 2010 or later. Macs with Apple chips do not work.</li>
+      <li>4 GB of memory and 20 GB of free disk space.</li>
+      <li>An empty USB stick of 4 GB or more. Everything on it is erased.</li>
+      <li>A copy of your own files somewhere else, if you plan to install.</li>
+    </ul>
+  </section>
+
+  <section id="steps" class="steps">
+    <h2>Four steps</h2>
+    <ol>
+      <li><h3>Write the stick</h3>
+        <p>On Windows, open <a href="https://rufus.ie">Rufus</a>, choose the USB stick and the downloaded file, and press Start. When it asks, pick <b>Write in DD Image mode</b>.</p>
+        <p>On Linux, find the stick with <code>lsblk</code>, then write to the whole device. Check the name twice: this erases it.</p>
+        <pre><code>sudo dd if=moonwake-2026.12.26.2-amd64.iso of=/dev/sdX bs=4M status=progress conv=fsync</code></pre></li>
+      <li><h3>Start from it</h3>
+        <p>Restart with the stick plugged in and press the boot menu key as the computer starts. It is usually F12, F9, F10 or Esc. Choose the USB stick, then <b>Moonwake live</b>.</p>
+        <p>If the desktop does not appear, restart and choose <b>Moonwake live (safe graphics)</b>.</p></li>
+      <li><h3>Look around</h3>
+        <p>Try Wi-Fi, sound, the screen and the touchpad before you install.</p></li>
+      <li><h3>Install</h3>
+        <p>Press <b>Install Moonwake</b> in the Welcome window. Pick your own city for the time zone, it starts on Chisinau.</p>
+        <p><b>Erase disk</b> deletes everything on that disk, Windows included.</p>
+        <p>To keep Windows, first save your BitLocker recovery key and shrink the Windows disk in Disk Management, leaving at least 40 GB unallocated. Then choose <b>Replace a partition</b> and click the grey <b>Free Space</b> block, never a coloured one.</p>
+        <p>Take the stick out when it restarts. It opens on a large clock: type the password you chose and press Enter.</p></li>
+    </ol>
+  </section>
+
+  <section class="agent" id="agent">
+    <h2>Or let your agent prepare it</h2>
+    <p>Give this to an AI agent that can use your computer. It checks the machine, downloads and verifies the file, and writes the stick. It asks before it erases anything. The restart and the installer are yours.</p>
+    <div class="ask"><code id="ask">Read https://lucian-adrian.github.io/moonwake/install/agents.txt and help me install Moonwake. Ask me before you erase or resize anything.</code><button data-copy="ask">Copy</button></div>
+    <p><a href="agents.txt">Read the agent instructions</a></p>
+  </section>
+
+  <section class="check">
+    <h2>Check the download</h2>
+    <p>In Windows PowerShell, <code>Get-FileHash moonwake-2026.12.26.2-amd64.iso</code>. On Linux, <code>sha256sum moonwake-2026.12.26.2-amd64.iso</code>. The result should be:</p>
+    <pre><code>341b7e999b6a4696d6ea1d161711defa4047df97f863d4c93ffc6488426e5bab</code></pre>
+  </section>
+</main>
+<footer><p>Built on Debian 13. Updates arrive once a week and are signed.</p></footer>
+<script src="install.js"></script>
+</body>
+</html>

@@ -1,0 +1,6 @@
+# Moonwake
+
+> A Debian 13 desktop for people who direct AI agents. x86-64, early test version.
+
+- [Install instructions for AI agents](https://lucian-adrian.github.io/moonwake/install/agents.txt): check the computer, download, verify, write the USB stick, keep another system
+- [Install page for people](https://lucian-adrian.github.io/moonwake/install/)

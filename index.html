@@ -17,7 +17,7 @@
 <header class="nav">
   <a href="#top" class="home" aria-label="Moonwake, top of page"><i></i></a>
   <nav aria-label="Sections">
-    <a href="#rocket">Rocket</a><a href="#stash">Stash</a><a href="#design">Design</a><a href="#engineering">Engineering</a>
+    <a href="#rocket">Rocket</a><a href="#stash">Stash</a><a href="#design">Design</a><a href="#engineering">Engineering</a><a href="install/">Install</a>
   </nav>
 </header>
 
@@ -59,11 +59,17 @@
   <section class="film" id="film">
     <button data-film aria-label="Watch the film"><img src="a/poster.jpg" alt="" width="1920" height="1080" loading="lazy"><i aria-hidden="true"></i></button>
   </section>
+
+  <section id="install" class="try">
+    <h2>Try it from a USB stick</h2>
+    <p>Moonwake runs from the stick first. Install it when you like it, or hand the preparation to your agent.</p>
+    <div class="go"><a href="install/">Download and install</a><a href="install/#agent">Instructions for agents</a></div>
+  </section>
 </main>
 
 <footer>
   <div class="mark" aria-hidden="true"></div>
-  <p>In development. Written in Rust, on Linux.</p>
+  <p>An early test version. Written in Rust, on Linux.</p>
 </footer>
 
 <dialog id="player" aria-label="Moonwake film"><video controls playsinline preload="none" poster="a/poster.jpg" src="a/film.mp4"></video><button data-close aria-label="Close film">Close</button></dialog>
