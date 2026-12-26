@@ -4,10 +4,10 @@ You are helping a person put Moonwake on a computer. Moonwake is a Debian 13 des
 You can do the preparation from their current system. They do the restart, the boot menu and the installer by hand.
 Page for people: https://lucian-adrian.github.io/moonwake/install/
 
-  file     moonwake-2026.12.26.2-amd64.iso
-  url      https://github.com/Lucian-Adrian/moonwake/releases/download/v2026.12.26.2/moonwake-2026.12.26.2-amd64.iso
-  bytes    2132803584
-  sha256   341b7e999b6a4696d6ea1d161711defa4047df97f863d4c93ffc6488426e5bab
+  file     moonwake-2026.12.27-amd64.iso
+  url      https://github.com/Lucian-Adrian/moonwake/releases/download/v2026.12.26.2/moonwake-2026.12.27-amd64.iso
+  bytes    2013265920
+  sha256   256d42d2a9a74d531d6edda19b3d04075c528c05b512c1951be012c673fc132d
   version  2026.12.26.2
 
 ## Rules
@@ -42,11 +42,11 @@ Secure Boot can stay on. NVIDIA's own driver needs an extra key enrolment when S
 
 ## 3. Download and check
 
-  Linux:    curl -fL -C - -o moonwake-2026.12.26.2-amd64.iso "https://github.com/Lucian-Adrian/moonwake/releases/download/v2026.12.26.2/moonwake-2026.12.26.2-amd64.iso"
-            echo "341b7e999b6a4696d6ea1d161711defa4047df97f863d4c93ffc6488426e5bab  moonwake-2026.12.26.2-amd64.iso" | sha256sum -c
-  macOS:    the same curl, then: shasum -a 256 moonwake-2026.12.26.2-amd64.iso
-  Windows:  curl.exe -fL -C - -o moonwake-2026.12.26.2-amd64.iso "https://github.com/Lucian-Adrian/moonwake/releases/download/v2026.12.26.2/moonwake-2026.12.26.2-amd64.iso"
-            (Get-FileHash moonwake-2026.12.26.2-amd64.iso -Algorithm SHA256).Hash
+  Linux:    curl -fL -C - -o moonwake-2026.12.27-amd64.iso "https://github.com/Lucian-Adrian/moonwake/releases/download/v2026.12.26.2/moonwake-2026.12.27-amd64.iso"
+            echo "256d42d2a9a74d531d6edda19b3d04075c528c05b512c1951be012c673fc132d  moonwake-2026.12.27-amd64.iso" | sha256sum -c
+  macOS:    the same curl, then: shasum -a 256 moonwake-2026.12.27-amd64.iso
+  Windows:  curl.exe -fL -C - -o moonwake-2026.12.27-amd64.iso "https://github.com/Lucian-Adrian/moonwake/releases/download/v2026.12.26.2/moonwake-2026.12.27-amd64.iso"
+            (Get-FileHash moonwake-2026.12.27-amd64.iso -Algorithm SHA256).Hash
 
 The hash must match the one above (upper or lower case does not matter). If not, delete the file and download again.
 
@@ -58,18 +58,18 @@ Linux:
   lsblk -d -o NAME,TRAN,RM,SIZE,MODEL          # the stick has TRAN usb
   # Show the line, get the yes, then with sdX replaced:
   sudo umount /dev/sdX?* 2>/dev/null
-  sudo dd if=moonwake-2026.12.26.2-amd64.iso of=/dev/sdX bs=4M status=progress conv=fsync
-  sudo cmp -n 2132803584 moonwake-2026.12.26.2-amd64.iso /dev/sdX && echo stick-ok
+  sudo dd if=moonwake-2026.12.27-amd64.iso of=/dev/sdX bs=4M status=progress conv=fsync
+  sudo cmp -n 2013265920 moonwake-2026.12.27-amd64.iso /dev/sdX && echo stick-ok
 
 macOS:
   diskutil list external physical
   diskutil unmountDisk /dev/diskN
-  sudo dd if=moonwake-2026.12.26.2-amd64.iso of=/dev/rdiskN bs=4m
+  sudo dd if=moonwake-2026.12.27-amd64.iso of=/dev/rdiskN bs=4m
   # macOS may say it cannot read the disk. Choose Ignore or Eject, not Initialize.
 
 Windows:
   Get-Disk | Where-Object BusType -eq USB      # show number, name and size
-  Get Rufus from https://rufus.ie only. Open it with the image chosen: .\rufus.exe -i moonwake-2026.12.26.2-amd64.iso
+  Get Rufus from https://rufus.ie only. Open it with the image chosen: .\rufus.exe -i moonwake-2026.12.27-amd64.iso
   The person checks the device, presses Start, and picks "Write in DD Image mode".
   Windows may offer to format the stick afterwards. The answer is no.
 

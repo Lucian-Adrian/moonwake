@@ -19,9 +19,9 @@
   <section class="top">
     <h1>Try Moonwake from a USB stick</h1>
     <p>It runs from the stick first, so nothing on your computer changes until you choose to install. This is an early test version.</p>
-    <a class="get-it" href="https://github.com/Lucian-Adrian/moonwake/releases/download/v2026.12.26.2/moonwake-2026.12.26.2-amd64.iso">Download</a>
+    <a class="get-it" href="https://github.com/Lucian-Adrian/moonwake/releases/download/v2026.12.26.2/moonwake-2026.12.27-amd64.iso">Download</a>
     <p class="small"><a href="#agent">Use an AI agent instead</a></p>
-    <p class="small">2.1 GB, version 2026.12.26.2, 26 December 2026</p>
+    <p class="small">2.0 GB, version 2026.12.26.2, 27 December 2026</p>
   </section>
 
   <section class="need">
@@ -39,9 +39,9 @@
     <ol>
       <li><h3>Write the stick</h3>
         <p>On Linux, find the stick with <code>lsblk</code>, then write to the whole device. Check the name twice: this erases it.</p>
-        <pre><code>sudo dd if=moonwake-2026.12.26.2-amd64.iso of=/dev/sdX bs=4M status=progress conv=fsync</code></pre>
+        <pre><code>sudo dd if=moonwake-2026.12.27-amd64.iso of=/dev/sdX bs=4M status=progress conv=fsync</code></pre>
         <p>On a Mac, find it with <code>diskutil list</code>, run <code>diskutil unmountDisk /dev/diskN</code>, then write.</p>
-        <pre><code>sudo dd if=moonwake-2026.12.26.2-amd64.iso of=/dev/rdiskN bs=4m</code></pre>
+        <pre><code>sudo dd if=moonwake-2026.12.27-amd64.iso of=/dev/rdiskN bs=4m</code></pre>
         <p>On Windows, use <a href="https://rufus.ie">Rufus</a> and pick <b>Write in DD Image mode</b> when it asks.</p></li>
       <li><h3>Start from it</h3>
         <p>Restart with the stick plugged in and press the boot menu key as the computer starts. It is usually F12, F9, F10 or Esc. Choose the USB stick, then <b>Moonwake live</b>.</p>
@@ -65,8 +65,8 @@
 
   <section class="check">
     <h2>Check the download</h2>
-    <p>On Linux, <code>sha256sum moonwake-2026.12.26.2-amd64.iso</code>. On a Mac, <code>shasum -a 256 moonwake-2026.12.26.2-amd64.iso</code>. In Windows PowerShell, <code>Get-FileHash moonwake-2026.12.26.2-amd64.iso</code>. The result should be:</p>
-    <pre><code>341b7e999b6a4696d6ea1d161711defa4047df97f863d4c93ffc6488426e5bab</code></pre>
+    <p>On Linux, <code>sha256sum moonwake-2026.12.27-amd64.iso</code>. On a Mac, <code>shasum -a 256 moonwake-2026.12.27-amd64.iso</code>. In Windows PowerShell, <code>Get-FileHash moonwake-2026.12.27-amd64.iso</code>. The result should be:</p>
+    <pre><code>256d42d2a9a74d531d6edda19b3d04075c528c05b512c1951be012c673fc132d</code></pre>
   </section>
 </main>
 <footer><p>Built on Debian 13. Updates arrive once a week and are signed.</p></footer>
